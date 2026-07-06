@@ -1,0 +1,52 @@
+@model Project_ASP_Gestion_Stock.Models.Achat
+
+@{
+    ViewBag.Title = "Détails achat";
+}
+
+<h2>Détails</h2>
+
+<div>
+    <h4>Achat</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateAchat)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.DateAchat)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Fournisseur.Nom)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Fournisseur.Nom)</dd>
+    </dl>
+
+    <h5>Lignes d'achat</h5>
+    <table class="table table-sm">
+        <thead>
+            <tr>
+                <th>Produit</th>
+                <th>Quantité</th>
+                <th>Prix achat</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var ligne in Model.LigneAchats)
+            {
+                <tr>
+                    <td>@ligne.Produit.Nom</td>
+                    <td>@ligne.Quantite</td>
+                    <td>@ligne.PrixAchat</td>
+                    <td>@(ligne.Quantite * ligne.PrixAchat)</td>
+                </tr>
+            }
+        </tbody>
+        <tfoot class="table-light fw-bold">
+            <tr>
+                <td colspan="3" class="text-end">Total</td>
+                <td>@Model.LigneAchats.Sum(l => l.Quantite * l.PrixAchat)</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdAchat }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+</p>

@@ -1,0 +1,37 @@
+@model IEnumerable<Project_ASP_Gestion_Stock.Models.Client>
+
+@{
+    ViewBag.Title = "Clients";
+}
+
+<h2>Clients</h2>
+
+<p>
+    @Html.ActionLink("Nouveau client", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nom)</th>
+            <th>@Html.DisplayNameFor(model => model.Adresse)</th>
+            <th>@Html.DisplayNameFor(model => model.Telephone)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                <td>@Html.DisplayFor(modelItem => item.Adresse)</td>
+                <td>@Html.DisplayFor(modelItem => item.Telephone)</td>
+                <td>
+                    @Html.ActionLink("Modifier", "Edit", new { id = item.IdClient }) |
+                    @Html.ActionLink("Détails", "Details", new { id = item.IdClient }) |
+                    @Html.ActionLink("Supprimer", "Delete", new { id = item.IdClient })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

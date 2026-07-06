@@ -1,0 +1,131 @@
+﻿@{
+    ViewBag.Title = "Tableau de bord";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h4 class="mb-1">Bon retour parmi nous</h4>
+        <p class="text-muted mb-0">Voici un aperçu de votre stock</p>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-3">
+        <div class="card card-dashboard bg-primary bg-opacity-10 border-primary border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-primary text-white">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.ProduitsCount</h5>
+                    <small class="text-muted">Produits</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-dashboard bg-success bg-opacity-10 border-success border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-success text-white">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.CategoriesCount</h5>
+                    <small class="text-muted">Catégories</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-dashboard bg-info bg-opacity-10 border-info border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-info text-white">
+                    <i class="bi bi-people"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.ClientsCount</h5>
+                    <small class="text-muted">Clients</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card card-dashboard bg-warning bg-opacity-10 border-warning border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-warning text-white">
+                    <i class="bi bi-truck"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.FournisseursCount</h5>
+                    <small class="text-muted">Fournisseurs</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-2">
+    <div class="col-md-4">
+        <div class="card card-dashboard bg-secondary bg-opacity-10 border-secondary border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-secondary text-white">
+                    <i class="bi bi-cart-plus"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.AchatsCount</h5>
+                    <small class="text-muted">Achats</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-dashboard bg-danger bg-opacity-10 border-danger border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-danger text-white">
+                    <i class="bi bi-cart-check"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.VentesCount</h5>
+                    <small class="text-muted">Ventes</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card card-dashboard bg-dark bg-opacity-10 border-dark border-opacity-25">
+            <div class="card-body d-flex align-items-center gap-3">
+                <div class="icon-circle bg-dark text-white">
+                    <i class="bi bi-boxes"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">@ViewBag.StockTotal</h5>
+                    <small class="text-muted">Stock total</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm rounded-4">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-lightning-charge me-2 text-warning"></i>Actions rapides</h5>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="@Url.Action("Create", "Produit")" class="btn btn-outline-primary btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Nouveau produit
+                    </a>
+                    <a href="@Url.Action("Create", "Client")" class="btn btn-outline-info btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Nouveau client
+                    </a>
+                    <a href="@Url.Action("Create", "Achat")" class="btn btn-outline-secondary btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Nouvel achat
+                    </a>
+                    <a href="@Url.Action("Create", "Vente")" class="btn btn-outline-danger btn-sm">
+                        <i class="bi bi-plus-circle me-1"></i>Nouvelle vente
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

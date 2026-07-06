@@ -1,0 +1,37 @@
+@model IEnumerable<Project_ASP_Gestion_Stock.Models.Utilisateur>
+
+@{
+    ViewBag.Title = "Utilisateurs";
+}
+
+<h2>Utilisateurs</h2>
+
+<p>
+    @Html.ActionLink("Nouvel utilisateur", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nom)</th>
+            <th>@Html.DisplayNameFor(model => model.Prenom)</th>
+            <th>@Html.DisplayNameFor(model => model.Email)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                <td>@Html.DisplayFor(modelItem => item.Prenom)</td>
+                <td>@Html.DisplayFor(modelItem => item.Email)</td>
+                <td>
+                    @Html.ActionLink("Modifier", "Edit", new { id = item.IdUtilisateur }) |
+                    @Html.ActionLink("Détails", "Details", new { id = item.IdUtilisateur }) |
+                    @Html.ActionLink("Supprimer", "Delete", new { id = item.IdUtilisateur })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

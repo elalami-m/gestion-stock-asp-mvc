@@ -1,0 +1,28 @@
+@model Project_ASP_Gestion_Stock.Models.Categorie
+
+@{
+    ViewBag.Title = "Supprimer catégorie";
+}
+
+<h2>Supprimer</h2>
+
+<h3>Confirmer la suppression ?</h3>
+
+<div>
+    <h4>Catégorie</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nom)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Nom)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <input type="submit" value="Supprimer" class="btn btn-danger" />
+            @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

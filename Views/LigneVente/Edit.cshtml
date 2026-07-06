@@ -1,0 +1,52 @@
+@model Project_ASP_Gestion_Stock.Models.LigneVente
+
+@{
+    ViewBag.Title = "Modifier ligne de vente";
+}
+
+<h2>Modifier</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Ligne de vente</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.IdLigneVente)
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.IdVente, "Vente", htmlAttributes: new { @class = "form-label" })
+            @Html.DropDownList("IdVente", null, htmlAttributes: new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.IdVente, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.IdProduit, "Produit", htmlAttributes: new { @class = "form-label" })
+            @Html.DropDownList("IdProduit", null, htmlAttributes: new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.IdProduit, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Quantite, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.Quantite, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Quantite, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.PrixVente, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.PrixVente, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PrixVente, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            <input type="submit" value="Enregistrer" class="btn btn-warning" />
+            @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

@@ -1,0 +1,192 @@
+@model Project_ASP_Gestion_Stock.Models.AchatViewModel
+
+@{
+    ViewBag.Title = "Modifier achat";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4 class="mb-0">Modifier achat</h4>
+    <a href="@Url.Action("Index")" class="btn btn-outline-secondary btn-sm">
+        <i class="bi bi-arrow-left"></i> Retour
+    </a>
+</div>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    @Html.ValidationSummary(true, "", new { @class = "alert alert-danger" })
+    @Html.HiddenFor(m => m.IdAchat)
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h6 class="fw-bold mb-3">Informations</h6>
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.DateAchat, new { @class = "form-label fw-semibold" })
+                        @Html.TextBoxFor(m => m.DateAchat, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+                        @Html.ValidationMessageFor(m => m.DateAchat, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="mb-3">
+                        @Html.LabelFor(m => m.IdFournisseur, "Fournisseur", new { @class = "form-label fw-semibold" })
+                        @Html.DropDownList("IdFournisseur", null, "-- Sélectionner --", new { @class = "form-select" })
+                        @Html.ValidationMessageFor(m => m.IdFournisseur, "", new { @class = "text-danger" })
+                    </div>
+                    <div class="border-top pt-3 mt-3">
+                        <h6 class="fw-bold mb-2">Total</h6>
+                        <h3 class="text-primary" id="total-general">0,00 DH</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h6 class="fw-bold mb-0">Produits</h6>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="ajouterLigne()">
+                            <i class="bi bi-plus-circle"></i> Ajouter un produit
+                        </button>
+                    </div>
+                    <table class="table table-bordered" id="table-produits">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width:35%">Produit</th>
+                                <th style="width:15%">Quantité</th>
+                                <th style="width:20%">Prix achat</th>
+                                <th style="width:20%">Total ligne</th>
+                                <th style="width:10%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lignes-container">
+                            @for (int i = 0; i < Model.Lignes.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        <select name="Lignes[@i].IdProduit" class="form-select select-produit" onchange="onProduitChange(this)">
+                                            <option value="">-- Sélectionner --</option>
+                                            @foreach (var p in (SelectList)ViewBag.Produits)
+                                            {
+                                                var selected = Model.Lignes[i].IdProduit.ToString() == p.Value;
+                                                <option value="@p.Value" @(selected ? "selected" : "")>@p.Text</option>
+                                            }
+                                        </select>
+                                    </td>
+                                    <td><input type="number" name="Lignes[@i].Quantite" class="form-control input-quantite" value="@Model.Lignes[i].Quantite" min="1" oninput="calculerLigne(this)" /></td>
+                                    <td><input type="number" name="Lignes[@i].PrixAchat" class="form-control input-prix" value="@Model.Lignes[i].PrixAchat.ToString("F2")" step="0.01" min="0" oninput="calculerLigne(this)" /></td>
+                                    <td class="total-ligne align-middle fw-bold">@((Model.Lignes[i].Quantite * Model.Lignes[i].PrixAchat).ToString("F2"))</td>
+                                    <td><button type="button" class="btn btn-danger btn-sm" onclick="supprimerLigne(this)"><i class="bi bi-trash"></i></button></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <p class="text-muted small mb-0" id="empty-message" style="display:@(Model.Lignes.Count == 0 ? "" : "none")">Aucun produit ajouté.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-warning">
+            <i class="bi bi-check-lg"></i> Enregistrer
+        </button>
+        <a href="@Url.Action("Index")" class="btn btn-secondary">Annuler</a>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+        var index = @Model.Lignes.Count;
+        var produits = @Html.Raw(ViewBag.ProduitsJson);
+        var produitsUtilises = [];
+
+        function ajouterLigne() {
+            var html = '<tr>';
+            html += '<td><select name="Lignes[' + index + '].IdProduit" class="form-select select-produit" onchange="onProduitChange(this)">';
+            html += '<option value="">-- Sélectionner --</option>';
+            for (var p of produits) {
+                var disabled = produitsUtilises.includes(p.id) ? 'disabled' : '';
+                html += '<option value="' + p.id + '" ' + disabled + '>' + p.nom + '</option>';
+            }
+            html += '</select></td>';
+            html += '<td><input type="number" name="Lignes[' + index + '].Quantite" class="form-control input-quantite" value="1" min="1" oninput="calculerLigne(this)" /></td>';
+            html += '<td><input type="number" name="Lignes[' + index + '].PrixAchat" class="form-control input-prix" step="0.01" min="0" oninput="calculerLigne(this)" /></td>';
+            html += '<td class="total-ligne align-middle fw-bold">0,00</td>';
+            html += '<td><button type="button" class="btn btn-danger btn-sm" onclick="supprimerLigne(this)"><i class="bi bi-trash"></i></button></td>';
+            html += '</tr>';
+            document.getElementById('lignes-container').insertAdjacentHTML('beforeend', html);
+            document.getElementById('empty-message').style.display = 'none';
+            index++;
+            actualiserOptions();
+            recalculerTotal();
+        }
+
+        function onProduitChange(select) {
+            var id = parseInt(select.value);
+            var tr = select.closest('tr');
+            var prixInput = tr.querySelector('.input-prix');
+            var produit = produits.find(p => p.id === id);
+            if (produit) {
+                prixInput.value = produit.prix.toFixed(2);
+            }
+            actualiserOptions();
+            calculerLigne(select);
+        }
+
+        function supprimerLigne(btn) {
+            var tr = btn.closest('tr');
+            var select = tr.querySelector('.select-produit');
+            if (select && select.value) {
+                var id = parseInt(select.value);
+                var idx = produitsUtilises.indexOf(id);
+                if (idx > -1) produitsUtilises.splice(idx, 1);
+            }
+            tr.remove();
+            actualiserOptions();
+            recalculerTotal();
+            if (document.getElementById('lignes-container').children.length === 0) {
+                document.getElementById('empty-message').style.display = '';
+            }
+        }
+
+        function calculerLigne(el) {
+            var tr = el.closest('tr');
+            var qte = parseFloat(tr.querySelector('.input-quantite').value) || 0;
+            var prix = parseFloat(tr.querySelector('.input-prix').value) || 0;
+            var total = qte * prix;
+            tr.querySelector('.total-ligne').textContent = total.toFixed(2).replace('.', ',') + ' DH';
+            recalculerTotal();
+        }
+
+        function recalculerTotal() {
+            var total = 0;
+            document.querySelectorAll('.total-ligne').forEach(function(td) {
+                var val = parseFloat(td.textContent.replace(' DH', '').replace(',', '.')) || 0;
+                total += val;
+            });
+            document.getElementById('total-general').textContent = total.toFixed(2).replace('.', ',') + ' DH';
+        }
+
+        function actualiserOptions() {
+            produitsUtilises = [];
+            document.querySelectorAll('.select-produit').forEach(function(sel) {
+                if (sel.value) produitsUtilises.push(parseInt(sel.value));
+            });
+            document.querySelectorAll('.select-produit').forEach(function(sel) {
+                var currentVal = sel.value;
+                Array.from(sel.options).forEach(function(opt) {
+                    if (opt.value && opt.value !== currentVal && produitsUtilises.includes(parseInt(opt.value))) {
+                        opt.disabled = true;
+                    } else {
+                        opt.disabled = false;
+                    }
+                });
+            });
+        }
+
+        actualiserOptions();
+        recalculerTotal();
+    </script>
+}

@@ -1,0 +1,51 @@
+@model Project_ASP_Gestion_Stock.Models.LigneAchat
+
+@{
+    ViewBag.Title = "Nouvelle ligne d'achat";
+}
+
+<h2>Nouvelle ligne d'achat</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Ligne d'achat</h4>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.IdAchat, "Achat", htmlAttributes: new { @class = "form-label" })
+            @Html.DropDownList("IdAchat", null, htmlAttributes: new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.IdAchat, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.IdProduit, "Produit", htmlAttributes: new { @class = "form-label" })
+            @Html.DropDownList("IdProduit", null, htmlAttributes: new { @class = "form-select" })
+            @Html.ValidationMessageFor(model => model.IdProduit, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.Quantite, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.Quantite, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.Quantite, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(model => model.PrixAchat, htmlAttributes: new { @class = "form-label" })
+            @Html.EditorFor(model => model.PrixAchat, new { htmlAttributes = new { @class = "form-control" } })
+            @Html.ValidationMessageFor(model => model.PrixAchat, "", new { @class = "text-danger" })
+        </div>
+
+        <div class="mb-3">
+            <input type="submit" value="Créer" class="btn btn-primary" />
+            @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    </div>
+}
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

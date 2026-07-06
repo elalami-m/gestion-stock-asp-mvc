@@ -1,0 +1,35 @@
+@model IEnumerable<Project_ASP_Gestion_Stock.Models.Vente>
+
+@{
+    ViewBag.Title = "Ventes";
+}
+
+<h2>Ventes</h2>
+
+<p>
+    @Html.ActionLink("Nouvelle vente", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.DateVente)</th>
+            <th>@Html.DisplayNameFor(model => model.Client.Nom)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.DateVente)</td>
+                <td>@Html.DisplayFor(modelItem => item.Client.Nom)</td>
+                <td>
+                    @Html.ActionLink("Modifier", "Edit", new { id = item.IdVente }) |
+                    @Html.ActionLink("Détails", "Details", new { id = item.IdVente }) |
+                    @Html.ActionLink("Supprimer", "Delete", new { id = item.IdVente })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

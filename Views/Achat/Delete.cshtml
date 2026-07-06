@@ -1,0 +1,31 @@
+@model Project_ASP_Gestion_Stock.Models.Achat
+
+@{
+    ViewBag.Title = "Supprimer achat";
+}
+
+<h2>Supprimer</h2>
+
+<h3>Confirmer la suppression ?</h3>
+
+<div>
+    <h4>Achat</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.DateAchat)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.DateAchat)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Fournisseur.Nom)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Fournisseur.Nom)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="mb-3">
+            <input type="submit" value="Supprimer" class="btn btn-danger" />
+            @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

@@ -1,0 +1,26 @@
+@model Project_ASP_Gestion_Stock.Models.Fournisseur
+
+@{
+    ViewBag.Title = "Détails fournisseur";
+}
+
+<h2>Détails</h2>
+
+<div>
+    <h4>Fournisseur</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nom)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Nom)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Adresse)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Adresse)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Telephone)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Telephone)</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdFournisseur }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+</p>

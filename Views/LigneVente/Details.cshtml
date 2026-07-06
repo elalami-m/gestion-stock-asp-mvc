@@ -1,0 +1,29 @@
+@model Project_ASP_Gestion_Stock.Models.LigneVente
+
+@{
+    ViewBag.Title = "Détails ligne de vente";
+}
+
+<h2>Détails</h2>
+
+<div>
+    <h4>Ligne de vente</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Vente</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Vente.IdVente)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Produit.Nom)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Produit.Nom)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Quantite)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Quantite)</dd>
+
+        <dt class="col-sm-3">@Html.DisplayNameFor(model => model.PrixVente)</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.PrixVente)</dd>
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Modifier", "Edit", new { id = Model.IdLigneVente }, new { @class = "btn btn-warning" })
+    @Html.ActionLink("Retour", "Index", null, new { @class = "btn btn-secondary" })
+</p>

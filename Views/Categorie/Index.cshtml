@@ -1,0 +1,33 @@
+@model IEnumerable<Project_ASP_Gestion_Stock.Models.Categorie>
+
+@{
+    ViewBag.Title = "Catégories";
+}
+
+<h2>Catégories</h2>
+
+<p>
+    @Html.ActionLink("Nouvelle catégorie", "Create", null, new { @class = "btn btn-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Nom)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Nom)</td>
+                <td>
+                    @Html.ActionLink("Modifier", "Edit", new { id = item.IdCategorie }) |
+                    @Html.ActionLink("Détails", "Details", new { id = item.IdCategorie }) |
+                    @Html.ActionLink("Supprimer", "Delete", new { id = item.IdCategorie })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
